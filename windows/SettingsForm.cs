@@ -58,10 +58,10 @@ namespace EyeBreak
             string fontName = en ? "Segoe UI" : "Microsoft JhengHei UI";
             Font = new Font(fontName, 10f);
             Text = en ? "Eye Break" : "護眼提醒";
-            ClientSize = new Size(S(460), S(530));
+            ClientSize = new Size(S(460), S(570));
 
             // ----- dark status card -----
-            var dark = new Panel { Bounds = R(20, 20, 420, 108), BackColor = DARK };
+            var dark = new Panel { Bounds = R(20, 20, 420, 128), BackColor = DARK };
             dark.Controls.Add(new Label
             {
                 Text = en ? "Next break in" : "距離下次休息",
@@ -83,13 +83,13 @@ namespace EyeBreak
                 ForeColor = SOFT_WHITE,
                 Font = new Font(fontName, 9f),
                 AutoSize = true,
-                Location = new Point(S(18), S(80))
+                Location = new Point(S(18), S(96))
             };
             dark.Controls.Add(used);
             var preview = new Button
             {
                 Text = en ? "Preview" : "預覽遮罩",
-                Bounds = R(276, 34, 126, 42),
+                Bounds = R(276, 42, 126, 44),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = ORANGE,
                 ForeColor = ON_ORANGE,
@@ -102,7 +102,7 @@ namespace EyeBreak
             Controls.Add(dark);
 
             // ----- settings card -----
-            var card = new Panel { Bounds = R(20, 144, 420, 304), BackColor = Color.White };
+            var card = new Panel { Bounds = R(20, 164, 420, 318), BackColor = Color.White };
 
             var enabled = new CheckBox
             {
@@ -119,25 +119,25 @@ namespace EyeBreak
                 RefreshStatus();
             };
             card.Controls.Add(enabled);
-            card.Controls.Add(Divider(48));
+            card.Controls.Add(Divider(52));
 
-            card.Controls.Add(Heading(en ? "Remind me after" : "使用多久後提醒", 60, fontName));
+            card.Controls.Add(Heading(en ? "Remind me after screen use of" : "連續使用螢幕多久後提醒", 66, fontName));
             string nl = Environment.NewLine;
-            btn30 = Option((en ? "30 min" : "30 分鐘") + nl + (en ? "of screen use" : "連續使用"), R(16, 88, 186, 54), fontName);
-            btn60 = Option((en ? "60 min" : "60 分鐘") + nl + (en ? "of screen use" : "連續使用"), R(218, 88, 186, 54), fontName);
+            btn30 = Option(en ? "30 min" : "30 分鐘", R(16, 98, 186, 44), fontName);
+            btn60 = Option(en ? "60 min" : "60 分鐘", R(218, 98, 186, 44), fontName);
             btn30.Click += (s, e) => { Prefs.Interval = 30; StyleOptions(); RefreshStatus(); };
             btn60.Click += (s, e) => { Prefs.Interval = 60; StyleOptions(); RefreshStatus(); };
             card.Controls.Add(btn30);
             card.Controls.Add(btn60);
-            card.Controls.Add(Divider(156));
+            card.Controls.Add(Divider(160));
 
-            card.Controls.Add(Heading(en ? "Overlay opacity" : "遮罩不透明度", 168, fontName));
+            card.Controls.Add(Heading(en ? "Overlay opacity" : "遮罩不透明度", 174, fontName));
             var opValue = new Label
             {
                 Text = Prefs.Opacity + "%",
                 ForeColor = MUTED,
                 TextAlign = ContentAlignment.MiddleRight,
-                Bounds = R(330, 166, 74, 24)
+                Bounds = R(320, 172, 84, 26)
             };
             card.Controls.Add(opValue);
             var track = new TrackBar
@@ -146,8 +146,9 @@ namespace EyeBreak
                 Maximum = 95,
                 Value = Prefs.Opacity,
                 TickStyle = TickStyle.None,
+                AutoSize = false,
                 BackColor = Color.White,
-                Bounds = R(10, 196, 400, 40)
+                Bounds = R(10, 204, 400, 30)
             };
             track.ValueChanged += (s, e) =>
             {
@@ -155,11 +156,11 @@ namespace EyeBreak
                 opValue.Text = track.Value + "%";
             };
             card.Controls.Add(track);
-            card.Controls.Add(Divider(244));
+            card.Controls.Add(Divider(246));
 
-            card.Controls.Add(Heading(en ? "Language" : "語言", 262, fontName));
-            btnZh = Option("中文", R(246, 256, 76, 36), "Microsoft JhengHei UI");
-            btnEn = Option("English", R(328, 256, 76, 36), "Segoe UI");
+            card.Controls.Add(Heading(en ? "Language" : "語言", 268, fontName));
+            btnZh = Option("中文", R(206, 260, 92, 40), "Microsoft JhengHei UI");
+            btnEn = Option("English", R(306, 260, 98, 40), "Segoe UI");
             btnZh.Click += (s, e) => SetLanguage(false);
             btnEn.Click += (s, e) => SetLanguage(true);
             card.Controls.Add(btnZh);
@@ -170,12 +171,12 @@ namespace EyeBreak
             Controls.Add(new Label
             {
                 Text = en
-                    ? "Screen off for 3+ min resets the timer" + nl + "Closing this window keeps Eye Break running in the tray"
+                    ? "Screen off for 3+ min resets the timer" + nl + "Closing this window keeps it running in the tray"
                     : "螢幕關閉超過 3 分鐘，計時自動歸零" + nl + "關閉這個視窗後，會繼續在右下角系統匣運作",
                 ForeColor = MUTED,
                 Font = new Font(fontName, 9f),
                 TextAlign = ContentAlignment.MiddleCenter,
-                Bounds = R(20, 460, 420, 52)
+                Bounds = R(10, 494, 440, 64)
             });
 
             StyleOptions();
